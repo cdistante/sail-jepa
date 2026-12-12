@@ -2,13 +2,25 @@
 
 SAIL-JEPA is a hierarchical, variational world model for simulated saildrone navigation. The Final controller uses its short-horizon action-conditioned forecast to score rudder and flap commands in a calibrated Fossen 6-DOF NMPC. The common waypoint and tacking guide, solver constraints, chart checks and physical heel trim stay in the deterministic control stack. This repository contains the research implementation and verification tools for the associated manuscript.
 
-![Final SAIL-JEPA dataflow, from stacked weather channels, telemetry and bathymetry through a 20-second variational forecast and a switchable learned objective to calibrated NMPC and guarded heel trim.](assets/sail-jepa-runtime.png)
+## Architecture
 
-[Vector diagram](assets/sail-jepa-runtime.svg) · [Figure source](plots/plot_readme_architecture.py)
+### Closed-loop control with I-BOAT
+
+![Closed-loop control with I-BOAT. Stacked weather maps, bathymetry and telemetry feed a variational forecast. A screened quadratic cost augments calibrated NMPC. The I-BOAT inset identifies the wingsail flap and stern rudder.](assets/sail-jepa-closed-loop.png)
+
+The waypoint guide supplies the course. The controller scores candidate actions over 20 seconds, applies the selected rudder and flap for one 5-second step in the Fossen simulator, and uses the resulting observation in the next cycle.
+
+### Inside SAIL-JEPA
+
+![Internal SAIL-JEPA architecture. Four observation encoders feed a 128-dimensional latent state that drives the variational predictor and Physics Prober. The tactical head and training targets are shown in a separate offline branch.](assets/sail-jepa-model.png)
+
+The Physics Prober decodes 13 motion quantities and propagates the forecast uncertainty to those outputs. The hierarchical tactical head supplies training supervision on 10-minute to 6-hour horizons in the evaluated controller.
 
 ## Verify the published results
 
-Use Python 3.11 or later. These commands require no scientific Python dependencies, simulator assets or model checkpoint.
+Download and extract Supplement S2, the audited dataset for the 17-route simulation benchmark. Version 1.0.0 is available under CC BY 4.0. [Zenodo DOI 10.5281/zenodo.25133616](https://doi.org/10.5281/zenodo.25133616)
+
+Use Python 3.11 or later and pass the extracted `evidence` directory to the CLI. These commands require no scientific Python dependencies, simulator assets or model checkpoint.
 
 ```bash
 python3.12 -m venv .venv
