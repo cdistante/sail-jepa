@@ -20,18 +20,54 @@ The Physics Prober decodes 13 motion quantities and propagates the forecast unce
 
 These time-compressed I-BOAT simulations show the GEBCO chart, ordered waypoints, wind, current, sea state, simulated flap angle and applied rudder. The 3D inset follows the logged vessel state. The water surface and wake are illustrative.
 
-[![Offshore Final Star replay with side-by-side controller tracks and an I-BOAT 3D inset](assets/replays/offshore-final-star-preview.jpg)](assets/replays/offshore-final-star-nominal.mp4)
+### Offshore Final Star
 
-| Replay | Comparison and outcome | MP4 |
-| --- | --- | --- |
-| Offshore Final Star · Nominal controllers | Both controllers reach 16/16 waypoints. Calibrated NMPC takes 128 h 24 min 50 s and Final SAIL-JEPA takes 131 h 16 min 05 s. | [Video](assets/replays/offshore-final-star-nominal.mp4) |
-| Offshore Final Star · Weather fine-tuning | Both earlier standalone SAIL-JEPA checkpoints reach 16/16 waypoints under matched replay conditions. The original checkpoint takes 120 h 53 min 45 s and the fine-tuned checkpoint takes 139 h 22 min 10 s. | [Video](assets/replays/offshore-final-star-weather-fine-tuning.mp4) |
-| Naples 8.8 NM · Weather fine-tuning | Both earlier standalone checkpoints reach 4/4 waypoints. Fine-tuning reduces the simulated time from 20 h 54 min 05 s to 15 h 32 min 25 s. | [Video](assets/replays/naples-8-8-nm-weather-fine-tuning.mp4) |
-| Costiera · Learned-cost ablation | In weaker, rotated wind, the cost-off run stops at 6 h 49 min 05 s with 0/2 waypoints. The cost-on run reaches 2/2 in 12 h 44 min 35 s. | [Video](assets/replays/costiera-learned-cost-ablation.mp4) |
-| Small Route · Synthetic ferry encounter | With the same AIS guard, both controllers pass the synthetic ferry and reach 2/2 waypoints in 35 min 55 s. Minimum center separations are 76.42 m for calibrated NMPC and 76.49 m for SAIL-JEPA. | [Video](assets/replays/small-route-ais-ferry.mp4) |
-| Otranto Survey · Synthetic crossing traffic | Both controllers reach 1/12 waypoints. At 155 s the shared AIS guard stops both simulations because no candidate command passes the screen. | [Video](assets/replays/otranto-ais-crossing.mp4) |
+#### Nominal controller comparison
 
-In the AIS replays, the shared guard uses received contact reports and SAIL-JEPA keeps its neural AIS input masked. Travel times in the table are simulated. [Video checksums](assets/replays/SHA256SUMS.txt)
+Both controllers reach 16/16 waypoints. Calibrated NMPC takes 128 h 24 min 50 s and Final SAIL-JEPA takes 131 h 16 min 05 s. [MP4 file](assets/replays/offshore-final-star-nominal.mp4)
+
+https://github.com/user-attachments/assets/ce34edbc-ca96-4434-adae-73d4de0e3f2d
+
+#### Before and after weather fine-tuning
+
+Both earlier standalone SAIL-JEPA checkpoints reach 16/16 waypoints under matched replay conditions. The original checkpoint takes 120 h 53 min 45 s and the fine-tuned checkpoint takes 139 h 22 min 10 s. [MP4 file](assets/replays/offshore-final-star-weather-fine-tuning.mp4)
+
+https://github.com/user-attachments/assets/e6cd0f94-de95-4899-999b-8d518be192fa
+
+### AIS replays
+
+The shared guard uses received contact reports. SAIL-JEPA keeps its neural AIS input masked.
+
+#### Small Route · Synthetic ferry encounter
+
+Both controllers pass the synthetic ferry and reach 2/2 waypoints in 35 min 55 s. Minimum center separations are 76.42 m for calibrated NMPC and 76.49 m for SAIL-JEPA. [MP4 file](assets/replays/small-route-ais-ferry.mp4)
+
+https://github.com/user-attachments/assets/2ab35695-0590-48f0-b53f-9fac6ef2cfc5
+
+#### Otranto Survey · Synthetic crossing traffic
+
+Both controllers reach 1/12 waypoints. At 155 s the shared AIS guard stops both simulations because no candidate command passes the screen. [MP4 file](assets/replays/otranto-ais-crossing.mp4)
+
+https://github.com/user-attachments/assets/e0393e3e-d53f-4828-84b4-b52983463464
+
+<details>
+<summary>More replays · Naples fine-tuning and Costiera ablation</summary>
+
+#### Naples 8.8 NM · Weather fine-tuning
+
+Both earlier standalone checkpoints reach 4/4 waypoints. Fine-tuning reduces the simulated time from 20 h 54 min 05 s to 15 h 32 min 25 s. [MP4 file](assets/replays/naples-8-8-nm-weather-fine-tuning.mp4)
+
+https://github.com/user-attachments/assets/8398c5b8-2d7a-4cc9-876f-7f78b805022e
+
+#### Costiera · Learned-cost ablation
+
+In weaker, rotated wind, the cost-off run stops at 6 h 49 min 05 s with 0/2 waypoints. The cost-on run reaches 2/2 in 12 h 44 min 35 s. [MP4 file](assets/replays/costiera-learned-cost-ablation.mp4)
+
+https://github.com/user-attachments/assets/4513c3c9-7a31-4da5-876e-6e9cf6eff8aa
+
+</details>
+
+[Video checksums](assets/replays/SHA256SUMS.txt)
 
 ## Verify the published results
 
