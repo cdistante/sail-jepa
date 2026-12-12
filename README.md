@@ -16,6 +16,23 @@ The waypoint guide supplies the course. The controller scores candidate actions 
 
 The Physics Prober decodes 13 motion quantities and propagates the forecast uncertainty to those outputs. The hierarchical tactical head supplies training supervision on 10-minute to 6-hour horizons in the evaluated controller.
 
+## Navigation replays
+
+These time-compressed I-BOAT simulations show the GEBCO chart, ordered waypoints, wind, current, sea state, simulated flap angle and applied rudder. The 3D inset follows the logged vessel state. The water surface and wake are illustrative.
+
+[![Offshore Final Star replay with side-by-side controller tracks and an I-BOAT 3D inset](assets/replays/offshore-final-star-preview.jpg)](assets/replays/offshore-final-star-nominal.mp4)
+
+| Replay | Comparison and outcome | MP4 |
+| --- | --- | --- |
+| Offshore Final Star · Nominal controllers | Both controllers reach 16/16 waypoints. Calibrated NMPC takes 128 h 24 min 50 s and Final SAIL-JEPA takes 131 h 16 min 05 s. | [Video](assets/replays/offshore-final-star-nominal.mp4) |
+| Offshore Final Star · Weather fine-tuning | Both earlier standalone SAIL-JEPA checkpoints reach 16/16 waypoints under matched replay conditions. The original checkpoint takes 120 h 53 min 45 s and the fine-tuned checkpoint takes 139 h 22 min 10 s. | [Video](assets/replays/offshore-final-star-weather-fine-tuning.mp4) |
+| Naples 8.8 NM · Weather fine-tuning | Both earlier standalone checkpoints reach 4/4 waypoints. Fine-tuning reduces the simulated time from 20 h 54 min 05 s to 15 h 32 min 25 s. | [Video](assets/replays/naples-8-8-nm-weather-fine-tuning.mp4) |
+| Costiera · Learned-cost ablation | In weaker, rotated wind, the cost-off run stops at 6 h 49 min 05 s with 0/2 waypoints. The cost-on run reaches 2/2 in 12 h 44 min 35 s. | [Video](assets/replays/costiera-learned-cost-ablation.mp4) |
+| Small Route · Synthetic ferry encounter | With the same AIS guard, both controllers pass the synthetic ferry and reach 2/2 waypoints in 35 min 55 s. Minimum center separations are 76.42 m for calibrated NMPC and 76.49 m for SAIL-JEPA. | [Video](assets/replays/small-route-ais-ferry.mp4) |
+| Otranto Survey · Synthetic crossing traffic | Both controllers reach 1/12 waypoints. At 155 s the shared AIS guard stops both simulations because no candidate command passes the screen. | [Video](assets/replays/otranto-ais-crossing.mp4) |
+
+In the AIS replays, the shared guard uses received contact reports and SAIL-JEPA keeps its neural AIS input masked. Travel times in the table are simulated. [Video checksums](assets/replays/SHA256SUMS.txt)
+
 ## Verify the published results
 
 Download and extract Supplement S2, the audited dataset for the 17-route simulation benchmark. Version 1.0.0 is available under CC BY 4.0. [Zenodo DOI 10.5281/zenodo.25133616](https://doi.org/10.5281/zenodo.25133616)

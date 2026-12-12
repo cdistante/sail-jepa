@@ -1,0 +1,7 @@
+a12a59e8a791cdb46b5bdd5f12f2b182cb149d4ef90fb680c80f630cbb80e5eb  offshore-final-star-weather-fine-tuning.mp4
+def6ace43f7daf794698d40009158f0ebdff14d8d348534e60719356e711bdbe  offshore-final-star-nominal.mp4
+22862114b0cc2f01f3b2aa71d43b8d8b468fbdfd30ad84013631a22219897f43  naples-8-8-nm-weather-fine-tuning.mp4
+6786102b88b22624805d0d043995ffd0df50c9cb8dc7546684a53535f75abfd9  costiera-learned-cost-ablation.mp4
+1e8756ab8ae3682832661528c3ad4417afee76f9dd14862f81c23cb307470da8  small-route-ais-ferry.mp4
+13a5b2775933628e0df17ce24ca124597f9fc4b761008a1ee4fe357c62836656  otranto-ais-crossing.mp4
+567a0ba85b84f20e190b7d6fd043050fa05692084d8d2d9ded03fa7a59cc9f9c  offshore-final-star-preview.jpg
