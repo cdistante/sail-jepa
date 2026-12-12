@@ -1,0 +1,11 @@
+# Recorded scientific stack for Ubuntu x86_64, Python 3.12.
+# Install PyTorch 2.7.1 separately from the CPU or CUDA 12.6 wheel index.
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.2.3
+xarray==2025.6.1
+netCDF4==1.7.2
+shapely==2.1.1
+PyYAML==6.0.2
+pyproj==3.7.1
+casadi==3.7.2
