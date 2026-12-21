@@ -1,0 +1,208 @@
+{
+  "route": "costiera",
+  "scenario": "weather_minus",
+  "elapsed_s": 75,
+  "history_samples": 16,
+  "notes": "The two logged continuous solutions share the same initial state, history, guide, command box, fit and trim setting. Both passed IPOPT verification. Grid scores were reconstructed from the original checkpoint and causal observations. Physical costs were independently replayed in the calibrated predictor. The public check takes physical costs as inputs. This is an objective reversal, not evidence of lower realized plant loss or faster route completion.",
+  "checkpoint_sha256": "2b60b7ec00f851bc39fb39c8466ac5fd23fba6b8fe6fca2049d6b9a64afe9117",
+  "command_order": [
+    "rudder",
+    "flap"
+  ],
+  "basis": [
+    "1",
+    "x",
+    "y",
+    "x^2",
+    "xy",
+    "y^2"
+  ],
+  "command_box_deg": [
+    [
+      -2.894973449102756,
+      9.99998833311178
+    ],
+    [
+      12.105026550897243,
+      14.999999999999998
+    ]
+  ],
+  "flap_curvature_penalty": 0.015,
+  "coefficient_l1_limit": 0.12,
+  "fitted_coefficients": [
+    0.0,
+    -0.0223917404367943,
+    0.00022096237245837307,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "minimum_raw_eigenvalue": -0.0038162908178868142,
+  "raw_fit_rmse": 9.40494003213588e-06,
+  "projected_fit_rmse": 0.0009516766048226741,
+  "grid": [
+    {
+      "command_deg": [
+        -2.8949734491027552,
+        9.99998833311178
+      ],
+      "normalized": [
+        -1.0,
+        -1.0
+      ],
+      "replayed_score": -0.6960639953613281,
+      "J_phys": 0.3871965418695789,
+      "fitted_correction": 0.022170778064335928
+    },
+    {
+      "command_deg": [
+        -2.8949734491027552,
+        14.12499795829456
+      ],
+      "normalized": [
+        -1.0,
+        0.65
+      ],
+      "replayed_score": -0.6962799429893494,
+      "J_phys": -0.32266212495344593,
+      "fitted_correction": 0.02253536597889224
+    },
+    {
+      "command_deg": [
+        -2.8949734491027552,
+        14.999999999999998
+      ],
+      "normalized": [
+        -1.0,
+        1.0
+      ],
+      "replayed_score": -0.6965698003768921,
+      "J_phys": -0.4567651311300851,
+      "fitted_correction": 0.02261270280925267
+    },
+    {
+      "command_deg": [
+        4.605026550897243,
+        9.99998833311178
+      ],
+      "normalized": [
+        -1.0601848938211723e-16,
+        -1.0
+      ],
+      "replayed_score": -0.7170538902282715,
+      "J_phys": 0.29300077147360365,
+      "fitted_correction": -0.00022096237245837068
+    },
+    {
+      "command_deg": [
+        4.605026550897243,
+        14.12499795829456
+      ],
+      "normalized": [
+        -1.0601848938211723e-16,
+        0.65
+      ],
+      "replayed_score": -0.7164968252182007,
+      "J_phys": -0.4352184877478683,
+      "fitted_correction": 0.00014362554209794488
+    },
+    {
+      "command_deg": [
+        4.605026550897243,
+        14.999999999999998
+      ],
+      "normalized": [
+        -1.0601848938211723e-16,
+        1.0
+      ],
+      "replayed_score": -0.7166119813919067,
+      "J_phys": -0.5729398700521169,
+      "fitted_correction": 0.00022096237245837545
+    },
+    {
+      "command_deg": [
+        12.105026550897243,
+        9.99998833311178
+      ],
+      "normalized": [
+        1.0,
+        -1.0
+      ],
+      "replayed_score": -0.7417776584625244,
+      "J_phys": 0.3949137577240428,
+      "fitted_correction": -0.02261270280925267
+    },
+    {
+      "command_deg": [
+        12.105026550897243,
+        14.12499795829456
+      ],
+      "normalized": [
+        1.0,
+        0.65
+      ],
+      "replayed_score": -0.7404720783233643,
+      "J_phys": -0.3099569995614798,
+      "fitted_correction": -0.022248114894696358
+    },
+    {
+      "command_deg": [
+        12.105026550897243,
+        14.999999999999998
+      ],
+      "normalized": [
+        1.0,
+        1.0
+      ],
+      "replayed_score": -0.7404081225395203,
+      "J_phys": -0.4394022745789402,
+      "fitted_correction": -0.022170778064335928
+    }
+  ],
+  "decisions": [
+    {
+      "cost_switch": 0,
+      "trace_sha256": "50b971c2a6d357342c599e297d822c646c95b71573baa97cd3267ca973857a1a",
+      "trim_applied": false,
+      "command_deg": [
+        4.314536243844673,
+        14.999988132985669
+      ],
+      "normalized": [
+        -0.038732040940342854,
+        0.9999952532053443
+      ],
+      "J_phys": -0.5731269401312167,
+      "correction_if_enabled": 0.0010882391309188118,
+      "J_aug": -0.5720387010002979,
+      "logged_objective": -0.5731269401312167
+    },
+    {
+      "cost_switch": 1,
+      "trace_sha256": "cc789b24630301b9b5200547daf842d1b6e9cc67ab954e43dc32949209be8b72",
+      "trim_applied": false,
+      "command_deg": [
+        4.982003205137927,
+        14.999988175992838
+      ],
+      "normalized": [
+        0.05026355389875774,
+        0.9999952704081713
+      ],
+      "J_phys": -0.5721301811872016,
+      "correction_if_enabled": -0.0009045271249352615,
+      "J_aug": -0.5730347083121369,
+      "logged_objective": -0.5730347083121369
+    }
+  ],
+  "delta_order": [
+    "J_phys",
+    "correction_if_enabled",
+    "J_aug"
+  ],
+  "delta_on_minus_off": [
+    0.0009967589440150748,
+    -0.001992766255854073,
+    -0.00099600731183902
+  ]
+}

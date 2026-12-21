@@ -1,0 +1,13 @@
+{
+  "excluded_routes": [
+    "current_route/rotta_corfu_nord.gpx"
+  ],
+  "effective_utc": "2026-12-19T12:55:42.805585+00:00",
+  "reason": "User-requested temporary exclusion across all arms and cohorts. No historical records discarded.",
+  "previous_eligible": 220,
+  "eligible": 161,
+  "retained": 959,
+  "total": 1120,
+  "expected_scenarios": 160,
+  "targets_per_suite": 120
+}

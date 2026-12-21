@@ -1,6 +1,12 @@
 # SAIL-JEPA
 
-SAIL-JEPA is a hierarchical, variational world model for simulated saildrone navigation. The Final controller uses its short-horizon action-conditioned forecast to score rudder and flap commands in a calibrated Fossen 6-DOF NMPC. The common waypoint and tacking guide, solver constraints, chart checks and physical heel trim stay in the deterministic control stack. This repository contains the research implementation and verification tools for the associated manuscript.
+**Bounded latent cost augmentation for nonlinear predictive control of autonomous sailboats under plant mismatch**
+
+Can a motion forecast change a sailing decision when two physically admissible commands have very similar costs? SAIL-JEPA v1 predicts the effect of rudder and wingsail flap angles, then converts the forecast scores into a local correction to the NMPC objective. The physical model still computes trajectories and constraints. The simulated I-BOAT applies one command for 5 seconds and replans from the resulting observations.
+
+[Paper release](https://github.com/cdistante/sail-jepa/releases/tag/v1.0-paper) · [Data and reports on Zenodo](https://doi.org/10.5281/zenodo.25503247) · [Matched benchmarks](docs/MATCHED_BENCHMARKS.md) · [Limitations](docs/LIMITATIONS.md) · [Navigation replays](#navigation-replays)
+
+**Scope.** The paper evaluates v1 in six-degree-of-freedom simulation. The v2 pilot results are reported separately in Supplement S6. The study has no sea-trial data.
 
 ## Architecture
 
@@ -15,6 +21,48 @@ The waypoint guide supplies the course. The controller scores candidate actions 
 ![Internal SAIL-JEPA architecture. Four observation encoders feed a 128-dimensional latent state that drives the variational predictor and Physics Prober. The tactical head and training targets are shown in a separate offline branch.](assets/sail-jepa-model.png)
 
 The Physics Prober decodes 13 motion quantities and propagates the forecast uncertainty to those outputs. The hierarchical tactical head supplies training supervision on 10-minute to 6-hour horizons in the evaluated controller.
+
+## From prediction to control
+
+The controller fits a local quadratic in independently normalized actuator coordinates. It projects the curvature onto the positive semidefinite cone and caps the coefficient norm. On the screened box the learned term can change a pairwise cost difference by at most **0.24**. This gives a test for whether the correction could reverse a physical preference at a particular decision. It does not guarantee closed-loop stability or make the entire nonlinear problem convex.
+
+[Architecture](docs/ARCHITECTURE.md) · [Derivation and solver interface](docs/MATHEMATICAL_INTERFACE.md) · [Reproduce the five figures](figures/README.md)
+
+![Costiera at 75 seconds. The physical cost, local affine correction and their sum explain why the preferred rudder angle changed.](figures/cost-landscape.png)
+
+On Costiera in weaker, rotated wind, the physical cost preferred a rudder angle of 4.31°. The added term moved the solution to 4.98°. The ablation with the correction enabled reached both targets. The zero-correction run stopped with no feasible grid command. The first change illustrates how the objective acts. Later decisions also contributed to the arrival.
+
+## Evidence for v1
+
+| Experiment | Observation | Interpretation |
+| --- | --- | --- |
+| [340 complete-system runs](benchmarks/plant_mismatch_340/) | 168/170 v1 arrivals and 166/170 calibrated NMPC arrivals | Solver policy and physical heel trim also differed. |
+| [68 factorial cells](benchmarks/factorial_ablation/) | One coastal route recovered with the correction | Cost and trim switches were varied separately. The two trim settings repeat the same recovery. |
+| [408 common states](benchmarks/command_ranking/) | Pairwise agreement was 95.72% for physics and 94.01% for the original correction | The matched JEPA refits outscored supervised refits, but matching correction ranges reduced the gap to 0.41 percentage points. |
+| [1,120 matched executions](benchmarks/matched_control_1120/) | 16 routes with three paired training seeds and one physical reference per case | The table below reports the 1,008 runs on held-out departure dates. The other 112 overlap training. |
+
+| Objective | Completed | Ordered waypoints | Passage hours | Roll RMS |
+| --- | ---: | ---: | ---: | ---: |
+| Physical reference | 124/144 | 973/1,080 | 2,851.82 | 3.569° |
+| SAIL-JEPA v1 refit | 366/432 | 2,901/3,240 | 2,839.67 | 3.561° |
+| Supervised refit | 362/432 | 2,835/3,240 | 2,845.41 | 3.560° |
+
+The reference uses the same screening and solver with the learned coefficients zeroed. Trim and AIS are off. Times sum seed averages over the 117 cases where all seven runs finished. Roll uses common intervals at 0.05 s resolution, including incomplete missions. Corfu North was excluded after the historical study began. It remains in the 17-route studies.
+
+![Prediction, command ranking, matched score ranges and closed-loop completion on their respective evaluation sets.](figures/prediction-control.png)
+
+**Route sensitivity.** The JEPA refit took 0.43% less time than the physical reference across shared arrivals, while the reference finished a larger fraction of missions. Restricting the comparison to ten routes outside fitting and checkpoint selection left 72 joint arrivals. JEPA then took 0.61% longer than physics and 1.35% less time than supervision. This post hoc split does not establish geographic independence.
+
+<details>
+<summary>Route outcomes, geographic split and leave-one-route-out sensitivity</summary>
+
+![Route outcomes by launch date and condition. Gray cells give completion counts when at least one member stopped.](figures/route-heatmap.png)
+
+![Completion and passage times split by route use during fitting and model selection.](figures/geographic-transfer.png)
+
+![The signs of both pooled time contrasts depend on which routes are included.](figures/route-sensitivity.png)
+
+</details>
 
 ## Navigation replays
 
@@ -69,7 +117,19 @@ https://github.com/user-attachments/assets/4513c3c9-7a31-4da5-876e-6e9cf6eff8aa
 
 [Video checksums](assets/replays/SHA256SUMS.txt)
 
-## Verify the published results
+## Verify the results
+
+The [version 1.1.0 dataset](https://doi.org/10.5281/zenodo.25503247) includes the unchanged S2 ZIP, the S4–S6 archive, two reports and the numerical figure data. Data are licensed under CC BY 4.0. Code in this repository is licensed under MIT. Extract `SAIL-JEPA-S4-S6-data.zip` and run the following from the repository root with Python 3.11 or later.
+
+```bash
+EXT=/path/to/extracted
+python "$EXT/verify.py" "$EXT"
+python -m scripts.verify_sail_matched "$EXT" > matched-results.json
+```
+
+These checks recompute results from the public tables. A complete simulator replay requires additional archived assets. See the [experiment guide](docs/MATCHED_BENCHMARKS.md).
+
+### Original S2 benchmark
 
 Download and extract Supplement S2, the audited dataset for the 17-route simulation benchmark. Version 1.0.0 is available under CC BY 4.0. [Zenodo DOI 10.5281/zenodo.25133616](https://doi.org/10.5281/zenodo.25133616)
 
