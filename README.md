@@ -4,7 +4,7 @@
 
 Can a motion forecast change a sailing decision when two physically admissible commands have very similar costs? SAIL-JEPA v1 predicts the effect of rudder and wingsail flap angles, then converts the forecast scores into a local correction to the NMPC objective. The physical model still computes trajectories and constraints. The simulated I-BOAT applies one command for 5 seconds and replans from the resulting observations.
 
-[Paper release](https://github.com/cdistante/sail-jepa/releases/tag/v1.0-paper) · [Data and reports on Zenodo](https://doi.org/10.5281/zenodo.25503247) · [Matched benchmarks](docs/MATCHED_BENCHMARKS.md) · [Limitations](docs/LIMITATIONS.md) · [Navigation replays](#navigation-replays)
+[Paper release](https://github.com/cdistante/sail-jepa/releases/tag/v1.1-paper) · [Data and reports on Zenodo](https://doi.org/10.5281/zenodo.25504831) · [Matched benchmarks](docs/MATCHED_BENCHMARKS.md) · [Limitations](docs/LIMITATIONS.md) · [Navigation replays](#navigation-replays)
 
 **Scope.** The paper evaluates v1 in six-degree-of-freedom simulation. The v2 pilot results are reported separately in Supplement S6. The study has no sea-trial data.
 
@@ -64,6 +64,23 @@ The reference uses the same screening and solver with the learned coefficients z
 
 </details>
 
+## Numerical verification and sensitivity
+
+[Plant verification](verification/fossen/) · [Statistical checks](verification/matched/) · [Figure scripts](verification/figures/) · [Supplement S7](https://doi.org/10.5281/zenodo.25504831)
+
+![Six-degree-of-freedom numerical checks for sailing equilibria, free roll and step refinement](verification/fossen/fossen-checks.png)
+
+The nominal plant retained 66 steady sailing equilibria on two tacks. The free roll period approached 2.485 s as the integration step decreased, close to the 2.487 s linear damped period. At the mission step of 50 ms the four forced maneuvers differed from the 3.125 ms numerical reference by 18.8 mm horizontally and 5.2 mm in heave (RMS). These tests characterize the simulator. The vessel coefficients still require experimental identification.
+
+| Diagnostic | Result | Interpretation |
+|---|---|---|
+| Original v1 grid ranking | 379 reversals in 14,688 pairs, with 64 corrections and 315 degradations | The realized 20 s loss uses the physical objective. Only 22 winning commands changed. |
+| Matched passage time against physics | −0.43%, route resampling range −1.65% to +0.81% | Conditioning on 117 joint completions does not establish a general time gain. |
+| Route overlap | Four of ten plans outside fitting and selection repeat exact training prefixes | After removing them, 42 jointly completed cases remain and JEPA took 0.62% longer than physics. |
+| Host timing | 31 of 30,185,036 guidance and decision intervals exceeded 5 s | These occurred in the three-date comparison. The earlier 340 runs had no such overruns. |
+
+Matched runs share the same branch rules. An accepted fit uses a 20-iteration limit, including the zero-correction reference. The physical solver can use 40 iterations during warm-up, recovery, failed fits or adaptive reference generation. Acceptance frequencies differ among models. The v1 packet uses ideal simulated heave and vertical velocity. Physical prediction also receives simulated wave phase. The neural map uses the last valid epoch, while archived point forcing is temporally interpolated.
+
 ## Navigation replays
 
 These time-compressed I-BOAT simulations show the GEBCO chart, ordered waypoints, wind, current, sea state, simulated flap angle and applied rudder. The 3D inset follows the logged vessel state. The water surface and wake are illustrative.
@@ -119,7 +136,7 @@ https://github.com/user-attachments/assets/4513c3c9-7a31-4da5-876e-6e9cf6eff8aa
 
 ## Verify the results
 
-The [version 1.1.0 dataset](https://doi.org/10.5281/zenodo.25503247) includes the unchanged S2 ZIP, the S4–S6 archive, two reports and the numerical figure data. Data are licensed under CC BY 4.0. Code in this repository is licensed under MIT. Extract `SAIL-JEPA-S4-S6-data.zip` and run the following from the repository root with Python 3.11 or later.
+The [version 1.2.0 dataset](https://doi.org/10.5281/zenodo.25504831) includes the unchanged S2 ZIP, the S4–S6 archive, the earlier reports and figure data, and the added S7 report and verification data. Data are licensed under CC BY 4.0. Code in this repository is licensed under MIT. Extract `SAIL-JEPA-S4-S6-data.zip` and run the following from the repository root with Python 3.11 or later.
 
 ```bash
 EXT=/path/to/extracted
