@@ -1,0 +1,16 @@
+{
+  "scope": "Exploratory paired tactical continuation. First leg of Offshore Final Star, one waypoint, separate from the 180 frozen pilots and all v1 comparisons.",
+  "dates": ["2026-12-07","2026-12-12","2026-12-18"],
+  "prior_use": "These dates previously supplied other, independent histories for the wave-only diagnostic on this same GPX. No tactical training or model selection uses them.",
+  "time_utc": "02:30:00",
+  "cap_s": 21600,
+  "scenarios": ["nominal","weather_minus","hydrodynamics"],
+  "arms": ["physical","supervised","supervised_pair","jepa","jepa_pair"],
+  "seed": 42,
+  "horizon_s": 600,
+  "confidence": "Validation-only ordering fraction for pairs with at least 24 m absolute along-goal difference at 600 s. Require 30 such groups and 70 percent agreement.",
+  "selection": "Prefer a feasible alternative only for a confidence-weighted reduction of at least 24 m in predicted distance plus half the mean excess beyond 80 percent of the common corridor, measured at 90, 300 and 600 s. Preserve safety, dwell and progress guards.",
+  "matched": "Physical 20-iteration grid-first NMPC. Both learned arms use shared gain and slow context. Only the paired variants can advise the shared guide. No direct harmonic readout, AIS or flap trim.",
+  "outcomes": "First waypoint arrival within 40 m on a 5 s endpoint. Compare times on joint completions, heel on the shortest common prefix in each group and report all time caps, tactical interventions and solver activity. Additional within-method paired comparisons keep the two matching arms.",
+  "weather": "Latest per-field validity no later than decision time. Issue and receipt times unavailable. Marine and wind products refreshed on native schedules."
+}

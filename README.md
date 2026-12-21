@@ -6,7 +6,7 @@ Can a motion forecast change a sailing decision when two physically admissible c
 
 [Paper release](https://github.com/cdistante/sail-jepa/releases/tag/v1.0-paper) · [Data and reports on Zenodo](https://doi.org/10.5281/zenodo.25503247) · [Matched benchmarks](docs/MATCHED_BENCHMARKS.md) · [Limitations](docs/LIMITATIONS.md) · [Navigation replays](#navigation-replays)
 
-**Scope.** The paper evaluates v1 in six-degree-of-freedom simulation. The v2 pilot results are reported separately in Supplement S6. The study has no sea-trial data.
+**Scope.** The paper evaluates v1 in six-degree-of-freedom simulation. The [experimental v2 overlay](experimental/v2/) and its [pre-release](https://github.com/cdistante/sail-jepa/releases/tag/v2.0-experimental) are separate from the paper implementation. Supplement S6 covers forecasts and limited pilots. The study has no sea-trial data.
 
 ## Architecture
 
@@ -63,6 +63,10 @@ The reference uses the same screening and solver with the learned coefficients z
 ![The signs of both pooled time contrasts depend on which routes are included.](figures/route-sensitivity.png)
 
 </details>
+
+## Experimental v2
+
+The optional [v2 implementation](experimental/v2/) adds 10 Hz inertial history, residual prediction over a phase-blind physical baseline, command-conditioned features, paired ranking and delayed context updates. The direct inertial readout reduced heave and pitch errors on twelve later days in an open-loop experiment. It did not steer the navigation pilots. A single high-drag case accounted for the apparent first-leg time gain. There is no 16-route v2 comparison. Use the [frozen v1 tree](https://github.com/cdistante/sail-jepa/tree/v1.0-paper) to reproduce the paper protocol.
 
 ## Navigation replays
 
