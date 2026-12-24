@@ -2,7 +2,7 @@
 
 **Bounded latent cost augmentation for nonlinear predictive control of autonomous sailboats under plant mismatch**
 
-[**Read the preprint**](https://arxiv.org/abs/2612.39384) · [PDF](https://arxiv.org/pdf/2612.39384) · [Cite this work](#citation) · [Watch the Costiera comparison](#costiera--learned-cost-ablation)
+[**Read the preprint**](https://arxiv.org/abs/2612.39384) · [PDF](https://arxiv.org/pdf/2612.39384) · [Cite this work](#citation) · [Costiera ablation](#costiera--learned-cost-ablation) · [Costiera S5](#costiera-s5) · [Taranto nominal](#taranto-nominal)
 
 If you use SAIL-JEPA, its code or its benchmarks in your research, please cite [Distante (2026), arXiv:2612.39384](https://doi.org/10.48550/arXiv.2612.39384).
 
@@ -91,7 +91,7 @@ Matched runs share the same branch rules. An accepted fit uses a 20-iteration li
 
 ## Navigation replays
 
-These time-compressed I-BOAT simulations show the GEBCO chart, ordered waypoints, wind, current, sea state, simulated flap angle and applied rudder. The 3D inset follows the logged vessel state. The water surface and wake are illustrative.
+These time-compressed I-BOAT simulations show recorded tracks and ordered waypoints over GEBCO bathymetry. Costiera S5 synchronizes seven runs per departure. The other replays also show wind, current, sea state, flap and rudder. Their 3D insets follow the simulated vessel state. The water surface and wake are illustrative.
 
 ### Costiera · Learned-cost ablation
 
@@ -100,9 +100,29 @@ These time-compressed I-BOAT simulations show the GEBCO chart, ordered waypoints
 - **00:01.5** in the video corresponds to 75 s of sailing. From the same state, the two runs select rudder angles of 4.31° and 4.98°. [See the cost surfaces](figures/cost-landscape.png).
 - **00:11.4** shows the cost-off run stopping with no feasible grid command after 6 h 49 min 05 s, with 0/2 waypoints. The cost-on run continues and reaches 2/2 in 12 h 44 min 35 s.
 
-This recovery occurred on one departure. In the separate three-date comparison with refitted models, all seven runs finished on 26 November, none on 1 December and six on 6 December 2026. Each date used the same wind perturbation, one physical reference, three JEPA refits and three supervised refits. [Matched study](docs/MATCHED_BENCHMARKS.md) · [MP4 file](assets/replays/costiera-learned-cost-ablation.mp4)
+The correction enabled a recovery on this departure. The stopped run has no passage time to compare. [MP4 file](assets/replays/costiera-learned-cost-ablation.mp4)
 
 https://github.com/user-attachments/assets/4513c3c9-7a31-4da5-876e-6e9cf6eff8aa
+
+### Costiera S5
+
+**Does the recovery carry over to other departure dates?** This separate study compares the physical NMPC objective with three SAIL-JEPA refits and three supervised refits. All seven runs per date share the same guidance, solver policy and wind perturbation (−20% speed, −15° direction). Physical trim and AIS are off. Each panel shows the runs on the same simulated clock.
+
+| Video time | Departure in 2026 | Physical NMPC | SAIL-JEPA | Supervised |
+| --- | --- | ---: | ---: | ---: |
+| 00:00 | 26 November | 1/1 | 3/3 | 3/3 |
+| 00:11 | 1 December | 0/1 | 0/3 | 0/3 |
+| 00:22 | 6 December | 1/1 | 2/3 | 3/3 |
+
+Counts show runs reaching both waypoints. On 1 December all seven reached the 24-hour limit before the first target. On 6 December the SAIL-JEPA refit trained with seed 42 stopped after the first target when no feasible grid command remained. [Matched study](docs/MATCHED_BENCHMARKS.md) · [S5 data](https://doi.org/10.5281/zenodo.25504831) · [MP4 file](assets/replays/costiera-s5-matched.mp4)
+
+https://github.com/user-attachments/assets/a800d9fa-f27c-4fea-951e-f3bdb7ced831
+
+### Taranto nominal
+
+Both systems reach **12/12 waypoints**. Final SAIL-JEPA finishes in **21 h 04 min 55 s** and calibrated NMPC in **22 h 08 min 10 s**. The passage is 1 h 03 min 15 s shorter (4.76%) with SAIL-JEPA. The comparison includes differences in solver policy and physical trim as well as the learned cost. The next replay shows a route where calibrated NMPC finishes first. [MP4 file](assets/replays/taranto-nominal.mp4)
+
+https://github.com/user-attachments/assets/e583eb46-64f9-4603-b00e-893c8fb84846
 
 ### Offshore Final Star
 
