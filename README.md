@@ -4,6 +4,14 @@
 
 [**Read the preprint**](https://arxiv.org/abs/2612.39384) · [PDF](https://arxiv.org/pdf/2612.39384) · [Cite this work](#citation) · [Costiera ablation](#costiera--learned-cost-ablation) · [Costiera S5](#costiera-s5) · [Taranto nominal](#taranto-nominal)
 
+## SAIL-JEPA in 60 seconds
+
+See how the controller ranks maneuvers, then follow I-BOAT in three simulations. At **00:16**, the Costiera runs diverge. At **00:30**, both controllers navigate Taranto’s 12 waypoints. At **00:41**, a shared safety filter handles a synthetic AIS ferry crossing.
+
+https://github.com/user-attachments/assets/bf79b830-3b7b-4ee5-b8d4-6473b216eabe
+
+[Original MP4](assets/replays/sail-jepa-overview.mp4) · [Time-coded video description](assets/replays/sail-jepa-overview.txt) · [Full navigation replays](#navigation-replays)
+
 If you use SAIL-JEPA, its code or its benchmarks in your research, please cite [Distante (2026), arXiv:2612.39384](https://doi.org/10.48550/arXiv.2612.39384).
 
 Can a motion forecast change a sailing decision when two physically admissible commands have very similar costs? SAIL-JEPA v1 predicts the effect of rudder and wingsail flap angles, then converts the forecast scores into a local correction to the NMPC objective. The physical model still computes trajectories and constraints. The simulated I-BOAT applies one command for 5 seconds and replans from the resulting observations.

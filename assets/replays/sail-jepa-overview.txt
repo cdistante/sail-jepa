@@ -1,0 +1,23 @@
+SAIL-JEPA | Autonomous sailing in simulation
+
+00:00–00:06   I-BOAT
+An orange-winged autonomous sailboat moves across the water in a 3D illustration. Can a learned forecast change how a sailboat steers?
+
+00:06–00:16   Closed-loop control
+SAIL-JEPA combines 75 seconds of vessel telemetry with weather and depth maps. It forecasts motion 20 seconds ahead for up to nine rudder and flap combinations. A bounded quadratic term lets these forecasts influence the physical controller. Nonlinear model predictive control (NMPC) selects commands every five seconds.
+
+00:16–00:30   Costiera
+The wind is 20% weaker and rotated by −15°. Under identical guidance and solver settings, the first rudder difference appears at 75 seconds. The command is 4.98° with the learned cost and 4.31° without it. Both tracks drift south. The orange run, with the cost disabled, stops after 6 h 49 min 05 s with no feasible grid command and no waypoints reached. The turquoise run, with the cost enabled, turns north and reaches both waypoints in 12 h 44 min 35 s.
+
+00:30–00:41   Taranto
+In nominal conditions, both controllers reach all 12 waypoints. SAIL-JEPA finishes in 21 h 04 min 55 s, compared with 22 h 08 min 10 s for calibrated NMPC. This 4.76% time reduction applies to the complete controllers on this route. Their solver settings and flap trim also differ.
+
+00:41–00:53   Synthetic AIS ferry encounter
+At 90 seconds, the shared safety filter changes the target heading. I-BOAT turns to port as the ferry crosses. A dashed line shows the no-traffic trajectory. Minimum center-to-center distances are 76.49 m for SAIL-JEPA and 76.42 m for calibrated NMPC. Both reach 2/2 waypoints in 35 min 55 s. A separate safety filter handles traffic in both runs.
+
+00:53–01:00   Overall results
+Across 17 routes and 10 conditions, SAIL-JEPA completes 168 of 170 simulated missions. Calibrated NMPC completes 166 of 170. The benefit varies by route. These results have yet to be verified at sea.
+
+Cosimo Distante, CNR-ISASI
+https://arxiv.org/abs/2612.39384
+https://github.com/cdistante/sail-jepa
