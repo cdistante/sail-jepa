@@ -2,9 +2,13 @@
 
 **Bounded latent cost augmentation for nonlinear predictive control of autonomous sailboats under plant mismatch**
 
+[**Read the preprint**](https://arxiv.org/abs/2612.39384) · [PDF](https://arxiv.org/pdf/2612.39384) · [Cite this work](#citation) · [Watch the Costiera comparison](#costiera--learned-cost-ablation)
+
+If you use SAIL-JEPA, its code or its benchmarks in your research, please cite [Distante (2026), arXiv:2612.39384](https://doi.org/10.48550/arXiv.2612.39384).
+
 Can a motion forecast change a sailing decision when two physically admissible commands have very similar costs? SAIL-JEPA v1 predicts the effect of rudder and wingsail flap angles, then converts the forecast scores into a local correction to the NMPC objective. The physical model still computes trajectories and constraints. The simulated I-BOAT applies one command for 5 seconds and replans from the resulting observations.
 
-[Paper release](https://github.com/cdistante/sail-jepa/releases/tag/v1.1-paper) · [Data and reports on Zenodo](https://doi.org/10.5281/zenodo.25504831) · [Matched benchmarks](docs/MATCHED_BENCHMARKS.md) · [Limitations](docs/LIMITATIONS.md) · [Navigation replays](#navigation-replays)
+[Code release v1.1-paper](https://github.com/cdistante/sail-jepa/releases/tag/v1.1-paper) · [Data and reports on Zenodo](https://doi.org/10.5281/zenodo.25504831) · [Matched benchmarks](docs/MATCHED_BENCHMARKS.md) · [Limitations](docs/LIMITATIONS.md) · [Navigation replays](#navigation-replays)
 
 **Scope.** The paper evaluates v1 in six-degree-of-freedom simulation. The [experimental v2 overlay](experimental/v2/) and its [pre-release](https://github.com/cdistante/sail-jepa/releases/tag/v2.0-experimental) are separate from the paper implementation. Supplement S6 covers forecasts and limited pilots. The study has no sea-trial data.
 
@@ -89,50 +93,57 @@ Matched runs share the same branch rules. An accepted fit uses a 20-iteration li
 
 These time-compressed I-BOAT simulations show the GEBCO chart, ordered waypoints, wind, current, sea state, simulated flap angle and applied rudder. The 3D inset follows the logged vessel state. The water surface and wake are illustrative.
 
+### Costiera · Learned-cost ablation
+
+**What changes when only the learned cost is switched on?** Both runs use the same weak, rotated wind, guidance, solver and forecast checks. The cost-off arm zeros the fitted coefficients. Physical trim never activates in either run.
+
+- **00:01.5** in the video corresponds to 75 s of sailing. From the same state, the two runs select rudder angles of 4.31° and 4.98°. [See the cost surfaces](figures/cost-landscape.png).
+- **00:11.4** shows the cost-off run stopping with no feasible grid command after 6 h 49 min 05 s, with 0/2 waypoints. The cost-on run continues and reaches 2/2 in 12 h 44 min 35 s.
+
+This recovery occurred on one departure. In the separate three-date comparison with refitted models, all seven runs finished on 26 November, none on 1 December and six on 6 December 2026. Each date used the same wind perturbation, one physical reference, three JEPA refits and three supervised refits. [Matched study](docs/MATCHED_BENCHMARKS.md) · [MP4 file](assets/replays/costiera-learned-cost-ablation.mp4)
+
+https://github.com/user-attachments/assets/4513c3c9-7a31-4da5-876e-6e9cf6eff8aa
+
 ### Offshore Final Star
 
 #### Nominal controller comparison
 
-Both controllers reach 16/16 waypoints. Calibrated NMPC takes 128 h 24 min 50 s and Final SAIL-JEPA takes 131 h 16 min 05 s. [MP4 file](assets/replays/offshore-final-star-nominal.mp4)
+Both controllers reach 16/16 waypoints. Calibrated NMPC finishes first in 128 h 24 min 50 s. Final SAIL-JEPA takes 131 h 16 min 05 s. This comparison varies solver policy and trim as well as the learned cost. [MP4 file](assets/replays/offshore-final-star-nominal.mp4)
 
 https://github.com/user-attachments/assets/ce34edbc-ca96-4434-adae-73d4de0e3f2d
 
-#### Before and after weather fine-tuning
-
-Both earlier standalone SAIL-JEPA checkpoints reach 16/16 waypoints under matched replay conditions. The original checkpoint takes 120 h 53 min 45 s and the fine-tuned checkpoint takes 139 h 22 min 10 s. [MP4 file](assets/replays/offshore-final-star-weather-fine-tuning.mp4)
-
-https://github.com/user-attachments/assets/e6cd0f94-de95-4899-999b-8d518be192fa
-
 ### AIS replays
 
-The shared guard uses received contact reports. SAIL-JEPA keeps its neural AIS input masked.
+Both controllers use the same deterministic traffic guard. The neural AIS input stays masked. These encounters illustrate how the guard reacts to received reports.
 
 #### Small Route · Synthetic ferry encounter
 
-Both controllers pass the synthetic ferry and reach 2/2 waypoints in 35 min 55 s. Minimum center separations are 76.42 m for calibrated NMPC and 76.49 m for SAIL-JEPA. [MP4 file](assets/replays/small-route-ais-ferry.mp4)
+Watch the encounter zoom around **00:15.6** (156 s simulated). Both controllers pass the synthetic ferry and reach 2/2 waypoints in 35 min 55 s. Minimum center separations are 76.42 m for calibrated NMPC and 76.49 m for SAIL-JEPA. [MP4 file](assets/replays/small-route-ais-ferry.mp4)
 
 https://github.com/user-attachments/assets/2ab35695-0590-48f0-b53f-9fac6ef2cfc5
 
 #### Otranto Survey · Synthetic crossing traffic
 
-Both controllers reach 1/12 waypoints. At 155 s the shared AIS guard stops both simulations because no candidate command passes the screen. [MP4 file](assets/replays/otranto-ais-crossing.mp4)
+Both controllers reach 1/12 waypoints. At 155 s of simulated time the shared AIS guard stops both simulations because no candidate command passes the screen. [MP4 file](assets/replays/otranto-ais-crossing.mp4)
 
 https://github.com/user-attachments/assets/e0393e3e-d53f-4828-84b4-b52983463464
 
 <details>
-<summary>More replays · Naples fine-tuning and Costiera ablation</summary>
+<summary>Earlier standalone SAIL-JEPA checkpoints · Offshore Final Star and Naples</summary>
+
+These earlier runs show why weather fine-tuning alone did not consistently shorten passages. They predate the v1 cost-augmented NMPC comparison.
+
+#### Before and after weather fine-tuning
+
+On Offshore Final Star, both checkpoints reach 16/16 waypoints under matched replay conditions. The original checkpoint takes 120 h 53 min 45 s and the fine-tuned checkpoint takes 139 h 22 min 10 s. [MP4 file](assets/replays/offshore-final-star-weather-fine-tuning.mp4)
+
+https://github.com/user-attachments/assets/e6cd0f94-de95-4899-999b-8d518be192fa
 
 #### Naples 8.8 NM · Weather fine-tuning
 
 Both earlier standalone checkpoints reach 4/4 waypoints. Fine-tuning reduces the simulated time from 20 h 54 min 05 s to 15 h 32 min 25 s. [MP4 file](assets/replays/naples-8-8-nm-weather-fine-tuning.mp4)
 
 https://github.com/user-attachments/assets/8398c5b8-2d7a-4cc9-876f-7f78b805022e
-
-#### Costiera · Learned-cost ablation
-
-In weaker, rotated wind, the cost-off run stops at 6 h 49 min 05 s with 0/2 waypoints. The cost-on run reaches 2/2 in 12 h 44 min 35 s. [MP4 file](assets/replays/costiera-learned-cost-ablation.mp4)
-
-https://github.com/user-attachments/assets/4513c3c9-7a31-4da5-876e-6e9cf6eff8aa
 
 </details>
 
@@ -190,3 +201,25 @@ Run the sealed benchmark entry points from a source checkout using the external 
 | `sailjepa/` | Portable supplement analysis, asset hashing and the synthetic smoke check |
 
 Record the Git commit when reproducing a result. The upstream module names `world`, `scripts`, and `config` are retained for archive compatibility. Use an isolated environment to avoid conflicts with packages of the same name. [Release and licensing notes](docs/RELEASE.md)
+
+## Citation
+
+Cosimo Distante (2026). [*SAIL-JEPA: Bounded Latent Cost Augmentation for Nonlinear Predictive Control of Autonomous Sailboats under Plant Mismatch*](https://arxiv.org/abs/2612.39384). arXiv preprint, cs.RO. [DOI 10.48550/arXiv.2612.39384](https://doi.org/10.48550/arXiv.2612.39384).
+
+Use GitHub’s **Cite this repository** menu or copy the [BibTeX entry](CITATION.bib).
+
+```bibtex
+@article{distante2026sailjepa,
+  author        = {Distante, Cosimo},
+  title         = {{SAIL-JEPA}: Bounded Latent Cost Augmentation for Nonlinear Predictive Control of Autonomous Sailboats under Plant Mismatch},
+  journal       = {arXiv preprint arXiv:2612.39384},
+  year          = {2026},
+  eprint        = {2612.39384},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  doi           = {10.48550/arXiv.2612.39384},
+  url           = {https://arxiv.org/abs/2612.39384}
+}
+```
+
+If you reuse the simulation tables, also cite the [Zenodo dataset, version 1.2.0](https://doi.org/10.5281/zenodo.25504831). For reproducible experiments, record the [paper release](https://github.com/cdistante/sail-jepa/releases/tag/v1.1-paper) or the exact commit you used.
